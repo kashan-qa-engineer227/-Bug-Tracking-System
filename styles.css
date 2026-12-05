@@ -3,3 +3,5 @@
 .auth-screen[hidden],#appShell[hidden]{display:none!important}.auth-card{width:min(430px,100%);padding:34px;background:#151b26;border:1px solid #303d51;border-radius:18px;box-shadow:0 25px 80px #0007}
 .auth-brand{padding:0 0 34px}.auth-card h1{font:600 27px "Space Grotesk",sans-serif;margin:0 0 8px}.auth-intro{color:#8995a8;font-size:12px;margin:0 0 25px}.auth-card .field{margin-bottom:17px}.auth-card .field input{height:43px;width:100%}.auth-submit{width:100%;margin-top:5px;height:43px}.auth-toggle{margin-top:18px;width:100%;padding:8px}.auth-error{min-height:18px;color:#ff929b;font-size:11px;line-height:1.5}.auth-error.success{color:#73d2a9}
 #inviteBtn,#joinBtn,#logoutBtn{font-size:10px;padding:8px 10px}@media(max-width:720px){.auth-card{padding:26px 21px}.top-actions{gap:5px}#inviteBtn,#joinBtn,#logoutBtn{padding:7px 6px;font-size:9px}}
+
+.export-actions{display:flex;gap:8px;flex-wrap:wrap}.avatar-button{flex:0 0 auto}.saved-indicator{white-space:nowrap}@media(max-width:720px){.export-actions{gap:5px}.export-actions .secondary-button{padding:8px;font-size:10px}}
