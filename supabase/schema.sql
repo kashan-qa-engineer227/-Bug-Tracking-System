@@ -31,3 +31,15 @@ drop policy if exists activity_insert_members on public.activity_log; create pol
 drop policy if exists invites_select_managers on public.workspace_invites; create policy invites_select_managers on public.workspace_invites for select to authenticated using(public.workspace_role(workspace_id) in('admin','manager'));
 create index if not exists issues_workspace_updated_idx on public.issues(workspace_id,updated_at desc);
 create index if not exists comments_issue_created_idx on public.comments(issue_id,created_at);
+
+-- Explicit API grants; row-level security remains the access-control boundary.
+grant usage on schema public to authenticated;
+grant select,update on public.profiles to authenticated;
+grant select,update on public.workspaces to authenticated;
+grant select on public.workspace_members to authenticated;
+grant select,insert,update,delete on public.issues to authenticated;
+grant select,insert,delete on public.comments to authenticated;
+grant select,insert on public.activity_log to authenticated;
+grant select on public.workspace_invites to authenticated;
+grant execute on function public.create_workspace_invite(uuid,text) to authenticated;
+grant execute on function public.accept_workspace_invite(text) to authenticated;
